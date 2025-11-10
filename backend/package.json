@@ -1,0 +1,19 @@
+{
+  "name": "go-node-api-math",
+  "version": "0.0.1",
+  "type": "module",
+  "gypfile": true,
+  "scripts": {
+    "build:go:linux": "mkdir -p native/include native/lib && cd go && CGO_ENABLED=1 GOOS=linux GOARCH=amd64 go build -buildmode=c-shared -o ../native/lib/libcalc.so && mv ../native/lib/libcalc.h ../native/include/",
+    "build:go:mac": "mkdir -p native/include native/lib && cd go && CGO_ENABLED=1 GOOS=darwin GOARCH=amd64 go build -buildmode=c-shared -o ../native/lib/libcalc.dylib && mv ../native/lib/libcalc.h ../native/include/",
+    "build:go:win": "mkdir -p native/include native/lib && cd go && set CGO_ENABLED=1&& set GOOS=windows&& set GOARCH=amd64&& go build -buildmode=c-shared -o ..\\native\\lib\\calc.dll && move ..\\native\\lib\\calc.h ..\\native\\include\\",
+    "build:go": "node -e \"const os=require('os');const p=process.platform; if(p==='darwin')process.exitCode=0;\" && pnpm -s build:go:mac || pnpm -s build:go:linux",
+    "build:native": "node-gyp configure build",
+    "build": "pnpm -s build:go && pnpm -s build:native",
+    "rebuild": "pnpm -s build",
+    "start": "LD_LIBRARY_PATH=./native/lib:$LD_LIBRARY_PATH node index.js"
+  },
+  "dependencies": {
+    "node-addon-api": "^8.5.0"
+  }
+}

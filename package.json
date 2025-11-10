@@ -1,0 +1,9 @@
+{
+  "name": "go-node-api-math",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start:math": "LD_LIBRARY_PATH=./backend/native/lib node math.js",
+    "start:login": "LD_LIBRARY_PATH=./backend/native/lib node login.js"
+  }
+}
